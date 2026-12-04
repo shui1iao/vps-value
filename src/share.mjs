@@ -78,7 +78,7 @@ export function renderShareSvg(model) {
     <text x="72" y="325" fill="#2563eb" font-size="${amountFontSize}" font-weight="700">${escapeXml(remainingValue)}</text>
     <g role="img" aria-label="剩余周期 ${(result.remainingRatio * 100).toFixed(2)}%">
       <rect x="72" y="378" width="1056" height="8" rx="4" fill="#e2e8f0"/>
-      <rect x="72" y="378" width="${result.remainingRatio * 1056}" height="8" rx="4" fill="#60a5fa"/>
+      <rect x="72" y="378" width="${Math.min(1, result.remainingRatio) * 1056}" height="8" rx="4" fill="#60a5fa"/>
     </g>
     <text x="72" y="428" fill="#475569" font-size="30">到期日</text>
     <text x="72" y="495" fill="#0f172a" font-size="44" font-weight="600">${model.endAt}</text>

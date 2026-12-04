@@ -140,7 +140,7 @@ test('blank or missing names default to VPS and custom names retain 80-character
 test('PNG timeline has exact zero, half, full and tiny widths with no fake minimum', () => {
   for (const [valuedAt, customDays, expectedRatio] of [
     ['2026-01-31', 30, 0], ['2026-02-01', 30, 0], ['2026-01-16', 30, 0.5],
-    ['2026-01-01', 30, 1], ['2025-12-01', 30, 1], ['2026-01-30', 36500, 1 / 36500],
+    ['2026-01-01', 30, 1], ['2025-12-01', 30, 61 / 30], ['2026-01-30', 36500, 1 / 36500],
   ]) {
     const model = normalizeSharePayload({ ...validPayload, valuedAt, customDays });
     assert.equal(model.result.remainingRatio, expectedRatio);
@@ -150,7 +150,7 @@ test('PNG timeline has exact zero, half, full and tiny widths with no fake minim
     assert.ok(track && fill, 'track and fill replace the old divider');
     for (const rect of [track, fill]) { assert.equal(rect.x, '72'); assert.equal(rect.height, '8'); }
     assert.equal(Number(track.width), 1056);
-    assert.equal(Number(fill.width), expectedRatio * 1056);
+    assert.equal(Number(fill.width), Math.min(1, expectedRatio) * 1056);
     assert.match(svg, new RegExp(`aria-label="剩余周期 ${(expectedRatio * 100).toFixed(2)}%"`));
     assert.equal([...svg.matchAll(/<text\b/g)].length, 8, 'progress adds no visible text');
   }

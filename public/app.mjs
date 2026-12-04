@@ -105,7 +105,7 @@ function updateResult() {
     $('#remaining-value').textContent = formatMoney(result.remainingValue, result.currency);
     $('#remaining-value').classList.toggle('is-long', $('#remaining-value').textContent.length > 13);
     $('#remaining-percent').textContent = `${(result.remainingRatio * 100).toFixed(2)}% 剩余`;
-    $('#timeline-progress').style.width = `${(result.remainingRatio * 100).toFixed(4)}%`;
+    $('#timeline-progress').style.width = `${(Math.min(1, result.remainingRatio) * 100).toFixed(4)}%`;
     $('#remaining-duration').textContent = formatDuration(result.remainingDays);
     $('#end-label').textContent = payload.endAt;
     $('#end-label').dateTime = payload.endAt;

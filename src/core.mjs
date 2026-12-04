@@ -98,8 +98,8 @@ export function calculateResidualValue({ amount, currency, endAt, valuedAt, bill
   const valuedDay = parseDateOnly(valuedAt, '估值日期');
   const definition = billingDefinition(billingCycle, customDays);
   const totalDays = billingCycle === 'custom' ? customDays : endDay - shiftMonthsSerial(endAt, -definition.months);
-  const remainingDays = Math.min(totalDays, Math.max(0, endDay - valuedDay));
-  const elapsedDays = totalDays - remainingDays;
+  const remainingDays = Math.max(0, endDay - valuedDay);
+  const elapsedDays = Math.max(0, totalDays - remainingDays);
   const remainingRatio = remainingDays / totalDays;
   return Object.freeze({
     amount, totalDays, elapsedDays, remainingDays,

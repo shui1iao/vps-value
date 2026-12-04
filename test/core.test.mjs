@@ -32,14 +32,16 @@ for (const [billingCycle, endAt, totalDays] of [
   });
 }
 
-test('expiry day and past dates are zero; dates beyond the cycle clamp to full', () => {
+test('expiry day and past dates are zero; prepaid days beyond one cycle count in full', () => {
   for (const valuedAt of ['2026-01-31', '2027-01-01']) {
     assert.equal(core.calculateResidualValue({ ...base, valuedAt }).remainingValue, 0);
   }
-  const result = core.calculateResidualValue({ ...base, valuedAt: '2025-01-01' });
-  assert.equal(result.remainingValue, 120);
+  const result = core.calculateResidualValue({ amount: 49, currency: 'EUR', billingCycle: 'annual', endAt: '2028-10-01', valuedAt: '2026-12-04' });
+  assert.equal(result.totalDays, 366);
+  assert.equal((result.remainingRatio * 100).toFixed(2), '182.24');
+  assert.equal((result.remainingValue * 7.200306).toFixed(2), '642.97');
   assert.equal(result.elapsedDays, 0);
-  assert.equal(result.remainingDays, 30);
+  assert.equal(result.remainingDays, 667);
   assert.equal(core.calculateResidualValue({ ...base, valuedAt: '2026-01-30' }).remainingDays, 1);
 });
 
